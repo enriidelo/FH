@@ -1,17 +1,20 @@
 <!DOCTYPE html><html lang="it"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0e1116"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="color-scheme" content="dark"><title>Finance Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0e1116;--card:#171c24;--line:#262d38;--tx:#e9edf3;--mu:#8b96a5;--ac:#e8b85c;--ok:#5fd0a3;--bad:#ef7b7b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;touch-action:manipulation;-webkit-text-size-adjust:100%}
-body{padding-top:env(safe-area-inset-top)}
+html{height:100%;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:none;padding-top:env(safe-area-inset-top);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,select{-webkit-user-select:text;user-select:text}
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;padding:0;text-align:left}
 input,select{font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;margin-top:4px}
-#app{max-width:720px;margin:auto;padding:10px 14px 130px}
-header{display:flex;align-items:center;gap:8px;padding:6px 0 12px}
+#app{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px max(14px,calc((100% - 720px)/2)) 110px}
+#hd{flex:none;display:flex;align-items:center;gap:8px;padding:6px max(14px,calc((100% - 720px)/2)) 10px}
 h1{font-size:19px;margin:0;flex:1;font-weight:800}h3{margin:0 0 8px}
 small{display:block;color:var(--mu);font-size:12px}
 .ib{width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-align:center;line-height:36px;font-size:18px}
@@ -36,19 +39,19 @@ small{display:block;color:var(--mu);font-size:12px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g2 b{font-size:16px;display:block}
 .mc{display:flex;align-items:flex-end;gap:8px;height:110px}.mc div{flex:1;text-align:center;font-size:11px;color:var(--mu)}
 .mc p{margin:0 auto;display:flex;align-items:flex-end;gap:2px;height:90px;justify-content:center}.mc p i{width:9px;border-radius:3px 3px 0 0}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#12161df2;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:4}
+nav{flex:none;display:flex;background:#12161df2;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:4}
 nav button{flex:1;text-align:center;padding:9px 2px;color:var(--mu);font-size:12px}nav .on{color:var(--ac);font-weight:800}
 .fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;background:var(--ac);color:#1a1405;font-size:0;padding:0;box-shadow:0 6px 20px #0009;z-index:5}
 .fab::before,.fab::after{content:'';position:absolute;left:50%;top:50%;background:#1a1405;border-radius:2px;transform:translate(-50%,-50%)}
 .fab::before{width:22px;height:3px}.fab::after{width:3px;height:22px}
 .bk{position:fixed;inset:0;background:#0009;z-index:8}
-.sh{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));z-index:9;max-width:720px;margin:auto;animation:up .2s ease}
+.sh{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));z-index:9;max-width:720px;margin:auto;overscroll-behavior:contain;animation:up .2s ease}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
 label{display:block;margin-bottom:10px;font-size:12px;color:var(--mu)}
 #toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--bad);color:#1a0505;padding:10px 16px;border-radius:12px;z-index:20;font-weight:600;display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<div id="app"></div><button class="fab" onclick="fab()" aria-label="Aggiungi">+</button><nav></nav><div id="sh"></div><div id="toast"></div>
+<header id="hd"></header><div id="app"></div><button class="fab" onclick="fab()" aria-label="Aggiungi">+</button><nav></nav><div id="sh"></div><div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s),K='fh2';
 const P=['#e8b85c','#5fd0a3','#6aa7ff','#c58bff','#ff8a7a','#4fd1d9','#f2d06b','#9bd35a','#ff7fb0','#8fa0ff','#ffa94d','#52c7a0','#d4a5ff','#7fd4ff'];
@@ -89,9 +92,10 @@ function legend(c){const sec=[['Altre attività',c.O,c.so,S.mod.att?'Nessun capi
 const compBox=c=>`<div class="card"><h2><span>Composizione del patrimonio</span></h2><div class="g2"><div><small>Account</small><b>${eur(c.sa)}</b></div><div><small>Investimenti aperti</small><b>${eur(c.si)}</b></div><div><small>Altre attività</small><b>${eur(c.so)}</b></div><div><small>Totale</small><b style="color:var(--ac)">${eur(c.t)}</b></div></div><small style="margin-top:8px">I trasferimenti tra account non cambiano il totale. Il capitale di investimenti e cicli esce dall’account quando confermi il movimento, quindi non viene contato due volte.</small></div>`;
 /* ---------- navigazione ---------- */
 let R={v:'home',f:{}};const T=['home','mov','acc','ana'],L={home:'Panoramica',mov:'Movimenti',acc:'Conti',ana:'Analisi',inv:'Investimenti',plan:'Pianificazione',att:'Attività',set:'Impostazioni'};
-function go(v,f){R={v,f:f||{}};scrollTo(0,0);draw()}
+function go(v,f){R={v,f:f||{}};$('#app').scrollTop=0;draw()}
 function draw(){const v=R.v;
- $('#app').innerHTML=`<header>${T.includes(v)?'':`<button class="ib" onclick="go('home')" aria-label="Indietro">‹</button>`}<h1>${L[v]}</h1><button class="ib" onclick="go('set')" aria-label="Impostazioni">⚙</button></header>`+V[v]();
+ $('#hd').innerHTML=`${T.includes(v)?'':`<button class="ib" onclick="go('home')" aria-label="Indietro">‹</button>`}<h1>${L[v]}</h1><button class="ib" onclick="go('set')" aria-label="Impostazioni">⚙</button>`;
+ $('#app').innerHTML=V[v]();
  $('nav').innerHTML=T.map(t=>`<button class="${t==v?'on':''}" onclick="go('${t}')">${L[t]}</button>`).join('')}
 const tr=t=>{const s=t.type=='in'?1:t.type=='out'?-1:0;return `<button class="rw" onclick="txSheet('${t.id}')"><div><b>${esc(t.note||t.tag||(t.type=='tr'?'Trasferimento':'Movimento'))}</b><small>${t.date} · ${esc(accN(t.acc))}${t.type=='tr'?' → '+esc(accN(t.to)):''}${t.tag?' · '+esc(t.tag):''}</small></div><span class="${s>0?'ok':s<0?'bad':''}">${s>0?'+':s<0?'−':''}${eur(t.amt)}</span></button>`};
 const sorted=()=>S.tx.slice().sort((a,b)=>b.date.localeCompare(a.date));
@@ -177,5 +181,11 @@ const itemForm=()=>form('Nuovo prodotto',[{n:'name',l:'Nome'},{n:'qty',l:'Quanti
 function sellItem(id){const i=S.items.find(x=>x.id==id);if(i.qty<1)return toast('Quantità esaurita');if(!S.acc.some(a=>!a.arch))return toast('Crea prima un account');i.qty--;save();draw();later(()=>openTx({type:'in',amt:i.price||undefined,tag:'Vendite',note:'Vendita '+i.name,cyc:i.cyc,prop:1}))}
 function fab(){const M={home:[['Nuovo movimento','openTx()'],['Nuovo account','accForm()'],['Nuovo investimento','invForm()','inv'],['Nuovo ciclo','cycForm()','att']],mov:[['Nuovo movimento','openTx()'],['Trasferimento',"openTx({type:'tr'})"],['Ricorrenza','recForm()']],acc:[['Nuovo account','accForm()'],['Nuovo movimento','openTx()']],inv:[['Nuovo investimento','invForm()']],plan:[['Budget','budForm()'],['Obiettivo','goalForm()'],['Ricorrenza','recForm()']],att:[['Nuovo ciclo','cycForm()'],['Nuovo prodotto','itemForm()']],ana:[['Nuovo movimento','openTx()']],set:[['Nuovo account','accForm()']]};
  sheet(`<h3>Aggiungi</h3>`+M[R.v].filter(m=>!m[2]||S.mod[m[2]]).map(m=>`<button class="lg" onclick="shut();${m[1]}"><b>${m[0]}</b></button>`).join(''))}
+['gesturestart','gesturechange','gestureend'].forEach(g=>document.addEventListener(g,e=>e.preventDefault()));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});
+document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))e.preventDefault()});
+let lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lt<350&&!e.target.closest('input,select'))e.preventDefault();lt=n},{passive:false});
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input'))e.preventDefault()});
 runRec();draw();
 </script></body></html>
